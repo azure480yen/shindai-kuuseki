@@ -1,0 +1,154 @@
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<header style="padding:10px 12px;border-bottom:1px solid #ddd;font-size:13px"><a href="../">← 寝台・夜行列車 空席ウォッチ</a><p style="margin:6px 0 0;color:#555">非公式の個人サイトです。JR西日本とは関係ありません。空席は約2時間ごとに自動で確認した時点のもので、いまの空席とは違うことがあります。予約は<a href="https://www.jr-odekake.net/goyoyaku/e5489/" rel="noopener">e5489</a>などで行ってください。</p></header>
+<div id="ad-top"></div>
+
+<title>サンライズ 空席一覧</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* 出雲・瀬戸の上下すべてを1つの一覧で読む。色は記号（○△×）にだけ使う */
+  :root {
+    --bg: #f5f3f0; --fg: #241f1c; --muted: #6a615b; --card: #ffffff; --line: #ddd6cf;
+    --accent: #b0452c; --ok: #1f8f55; --few: #b97f00; --ng: #c4453a; --none: #978d86; --hit: #e7f5ec; --tag: #fbe9d7;
+    --font: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17130f; --fg: #ece7e2; --muted: #a59b93; --card: #211c17; --line: #3a322b;
+      --accent: #f08a6c; --ok: #4cc585; --few: #f0b429; --ng: #f07468; --none: #7a7069; --hit: #17301f; --tag: #40301c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17130f; --fg: #ece7e2; --muted: #a59b93; --card: #211c17; --line: #3a322b;
+    --accent: #f08a6c; --ok: #4cc585; --few: #f0b429; --ng: #f07468; --none: #7a7069; --hit: #17301f; --tag: #40301c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.55; }
+  main { max-width: 1040px; margin: 0 auto; padding-block: 20px 32px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 1.3rem; margin: 0; text-wrap: balance; }
+  .note { font-size: .84rem; color: var(--muted); margin: 0; }
+  .open { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .open h2 { font-size: .95rem; margin: 0 0 6px; }
+  .open ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: .88rem; }
+  .controls { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; font-size: .9rem; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  tr.first td { border-top: 2px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: .76rem; }
+  th small { display: block; font-weight: 400; }
+  .l { text-align: left; padding-left: 12px; }
+  td.hit { background: var(--hit); }
+  .m { font-size: 1.05rem; font-weight: 700; }
+  .ok { color: var(--ok); } .few { color: var(--few); } .ng { color: var(--ng); }
+  .none { color: var(--none); font-size: .78rem; }
+  .t { display: block; font-size: .68rem; color: var(--muted); }
+  .dir { display: inline-block; font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 4px; color: var(--muted); }
+  .koto { display: inline-block; font-size: .7rem; background: var(--tag); border-radius: 4px; padding: 0 6px; margin-left: 6px; }
+  .legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+<main>
+  <h1>サンライズ出雲・瀬戸 空席一覧</h1>
+  <p class="note" id="summary">読み込み中…</p>
+
+  <section class="open" id="openBox" hidden>
+    <h2>いま空きがある日</h2>
+    <ul id="openList"></ul>
+  </section>
+
+  <div class="controls">
+    <label for="onlyOpen"><input type="checkbox" id="onlyOpen"> 空席あり（○・△）の列車・日だけ</label>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><b class="m ok">○</b> 空席あり</span>
+    <span><b class="m few">△</b> 残りわずか</span>
+    <span><b class="m ng">×</b> 満席</span>
+    <span><span class="none">－</span> 設定なし</span>
+    <span><span class="koto">琴平延長</span> 下りの瀬戸が琴平まで直通する日</span>
+  </div>
+  <p class="note">e5489の空席照会（ログインなし）の結果に出る記号だけを、2時間ごとに自動で読み取っています。区間は始発駅から終着駅まで（出雲: 東京〜出雲市、瀬戸: 東京〜高松）です。B寝台個室の列は、シングル・ソロ・シングルツイン・サンライズツインをまとめた表示で、個室の種類ごとの空きはこの画面では分かりません。予約の前に公式のe5489で確かめてください。</p>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const WD = ["日","月","火","水","木","金","土"];
+const COLS = [
+  { id: "nobi", name: "ノビノビ座席", sub: "普通車指定席" },
+  { id: "b_ns", name: "B寝台個室", sub: "禁煙" },
+  { id: "b_s",  name: "B寝台個室", sub: "喫煙" },
+  { id: "a_ns", name: "A寝台個室", sub: "禁煙" },
+  { id: "a_s",  name: "A寝台個室", sub: "喫煙" }
+];
+let DATA = null;
+
+function wd(iso) { const p = iso.split("-").map(Number); return WD[new Date(p[0], p[1] - 1, p[2]).getDay()]; }
+function md(iso) { return iso.slice(5).replace("-", "/") + "（" + wd(iso) + "）"; }
+function cls(mark) { return mark === "○" ? "ok" : mark === "△" ? "few" : mark === "×" ? "ng" : "none"; }
+function isOpen(r) { return r && COLS.some(c => r.marks[c.id] === "○" || r.marks[c.id] === "△"); }
+
+function render() {
+  const onlyOpen = $("onlyOpen").checked;
+  $("head").innerHTML = `<th class="l">乗車日・列車</th>` + COLS.map(c => `<th>${c.name}<small>${c.sub}</small></th>`).join("");
+  const byDate = Object.fromEntries(DATA.results.map(r => [r.date + "|" + r.train, r]));
+  let html = "";
+  for (const date of DATA.dates) {
+    let first = true;
+    for (const t of DATA.trains) {
+      const r = byDate[date + "|" + t.id] || null;
+      if (onlyOpen && !isOpen(r)) continue;
+      const koto = t.id === "seto_d" && DATA.kotohira[date] ? `<span class="koto">琴平延長</span>` : "";
+      const time = r ? `<span class="t">${r.dep}発 → ${r.arr}着　照会 ${r.at}</span>` : "";
+      const label = `<span class="dir">${t.dir}</span>${t.name}（${t.from}→${t.to}）${koto}${time}`;
+      html += `<tr class="${first ? "first" : ""}"><td class="l"><b>${first ? md(date) : ""}</b>${first ? "<br>" : ""}${label}</td>` +
+        COLS.map(c => {
+          const m = r && r.marks[c.id];
+          if (!m) return `<td><span class="none">未照会</span></td>`;
+          return `<td${m === "○" || m === "△" ? ' class="hit"' : ""}><span class="m ${cls(m)}">${m}</span></td>`;
+        }).join("") + `</tr>`;
+      first = false;
+    }
+  }
+  $("rows").innerHTML = html || `<tr><td colspan="${COLS.length + 1}" class="none">該当する日はありません。</td></tr>`;
+}
+
+function renderOpen() {
+  const colName = Object.fromEntries(COLS.map(c => [c.id, `${c.name}（${c.sub}）`]));
+  const byId = Object.fromEntries(DATA.trains.map(t => [t.id, t]));
+  // 上の一覧にはノビノビ座席を出さない（下の表には出す）
+  const LIST_COLS = COLS.filter(c => c.id !== "nobi");
+  const opens = DATA.results.filter(r => LIST_COLS.some(c => r.marks[c.id] === "○" || r.marks[c.id] === "△"));
+  $("openBox").hidden = opens.length === 0;
+  $("openList").innerHTML = opens.map(r => {
+    const t = byId[r.train];
+    const parts = LIST_COLS.filter(c => r.marks[c.id] === "○" || r.marks[c.id] === "△")
+      .map(c => `${colName[c.id]} <b class="${cls(r.marks[c.id])}">${r.marks[c.id]}</b>`).join("、");
+    return `<li>${md(r.date)}　${t ? t.name + " " + t.dir : r.train}　${parts}</li>`;
+  }).join("");
+  $("summary").textContent = `最終照会: ${DATA.updated}（日本時間）　／　${DATA.dates[0].slice(5).replace("-", "/")}〜${DATA.saleLimit.slice(5).replace("-", "/")} 発　／　空きがある日 ${opens.length} 件`;
+}
+
+fetch("data.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; renderOpen(); render(); })
+  .catch((e) => { $("summary").textContent = "空席データを読み込めませんでした（" + (e && e.message ? e.message : "不明") + "）。ページを開き直してください。"; });
+
+$("onlyOpen").addEventListener("change", () => DATA && render());
+</script>
+
+<div id="ad-bottom"></div>
+<footer style="padding:12px;font-size:12px;color:#666;border-top:1px solid #ddd;margin-top:16px"><a href="../privacy.html">プライバシーポリシー・お問い合わせ</a></footer>
+</body></html>
