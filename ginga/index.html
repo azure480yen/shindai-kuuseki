@@ -1,141 +1,72 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<header style="padding:10px 12px;border-bottom:1px solid #ddd;font-size:13px"><a href="../">← 寝台・夜行列車 空席ウォッチ</a><p style="margin:6px 0 0;color:#555">非公式の個人サイトです。JR西日本とは関係ありません。空席は約2時間ごとに自動で確認した時点のもので、いまの空席とは違うことがあります。予約は<a href="https://www.jr-odekake.net/goyoyaku/e5489/" rel="noopener">e5489</a>などで行ってください。</p></header>
-<div id="ad-top"></div>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEST EXPRESS 銀河の空席カレンダー（山陽コース）｜夜行列車の空席カレンダー</title>
+<meta name="description" content="WEST EXPRESS 銀河（京都〜下関）のファーストシート・クシェット・ファミリーキャビン・プレミアルームなどの空き（○△×）を、約2時間ごとに確かめてカレンダーにしています。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--c1:#1e2d6b;--c2:#b89a4e;--c3:#1e2d6b;--accent:#1e2d6b}</style>
+</head>
+<body>
+<div class="livery" aria-hidden="true"></div>
+<div class="wrap">
+<p class="crumb"><a href="../">夜行列車の空席カレンダー</a>　／　<a href="../sunrise/">サンライズ出雲・瀬戸はこちら</a></p>
+<h1>WEST EXPRESS 銀河</h1>
+<p class="lede">山陽コース（京都〜下関）の空きを、運転日ごとに。運転日が限られた長距離列車です。</p>
+<span class="stamp" id="stamp">読み込み中</span>
+<div class="ad" id="ad-top"></div>
 
-<title>銀河 空席一覧</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<style>
-  :root {
-    --bg: #f3f5f9; --fg: #1a2233; --muted: #5a6578; --card: #ffffff; --line: #d6dbe6;
-    --accent: #1f5fbf; --ok: #1f8f55; --few: #b97f00; --ng: #c4453a; --none: #8e98a9; --hit: #e7f5ec;
-    --font: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121722; --fg: #e6e9f0; --muted: #9aa4b5; --card: #1b2230; --line: #2e3748;
-      --accent: #74a9ff; --ok: #4cc585; --few: #f0b429; --ng: #f07468; --none: #6d7788; --hit: #17301f;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #121722; --fg: #e6e9f0; --muted: #9aa4b5; --card: #1b2230; --line: #2e3748;
-    --accent: #74a9ff; --ok: #4cc585; --few: #f0b429; --ng: #f07468; --none: #6d7788; --hit: #17301f;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.55; }
-  main { max-width: 1040px; margin: 0 auto; padding-block: 20px 32px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex; flex-direction: column; gap: 14px; }
-  h1 { font-size: 1.3rem; margin: 0; text-wrap: balance; }
-  .note { font-size: .84rem; color: var(--muted); margin: 0; }
-  .open { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-  .open h2 { font-size: .95rem; margin: 0 0 6px; }
-  .open ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; }
-  .open li { font-size: .88rem; background: var(--hit); border-radius: 6px; padding: 3px 9px; }
-  .controls { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; font-size: .9rem; }
-  select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
-  th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
-  tr:last-child td { border-bottom: 0; }
-  th { color: var(--muted); font-weight: 600; font-size: .76rem; }
-  th small { display: block; font-weight: 400; }
-  .l { text-align: left; padding-left: 12px; }
-  td.hit { background: var(--hit); }
-  .m { font-size: 1.1rem; font-weight: 700; }
-  .ok { color: var(--ok); } .few { color: var(--few); } .ng { color: var(--ng); }
-  .none { color: var(--none); font-size: .78rem; }
-  .t { display: block; font-size: .68rem; color: var(--muted); }
-  .legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
-  a { color: var(--accent); }
-</style>
-<main>
-  <h1>WEST EXPRESS 銀河 空席一覧（山陽コース）</h1>
-  <p class="note" id="summary">読み込み中…</p>
+<h2>空きが出ている日</h2>
+<ul class="found" id="found"></ul>
+<p class="empty" id="found-empty" hidden>いまは、どの運転日もリクライニング以外の空きが見つかっていません。キャンセルは出発の数日前から前日に出やすいので、ときどき見に来てください。</p>
 
-  <section class="open" id="openBox" hidden>
-    <h2>いま空きがある席</h2>
-    <ul id="openList"></ul>
-  </section>
+<p class="empty" id="found-more" hidden></p>
 
-  <div class="controls">
-    <label for="dir">方向 <select id="dir"><option value="">すべて</option><option value="下り">下り（京都→下関）</option><option value="上り">上り（下関→京都）</option></select></label>
-    <label for="onlyOpen"><input type="checkbox" id="onlyOpen"> 空席あり（○・△）の日だけ</label>
-  </div>
+<h2>カレンダーで探す</h2>
+<p class="pick-label">列車</p>
+<div class="pick" id="routes"></div>
+<p class="pick-label">設備</p>
+<div class="pick" id="classes"></div>
+<div id="cal"></div>
+<div class="legend"><span><b style="color:var(--ok)">○</b> 空席あり</span><span><b style="color:var(--few)">△</b> 残りわずか</span><span><b style="color:var(--ng)">×</b> 満席</span><span>日付を押すと、その日の全設備が見られます</span></div>
+<section class="detail" id="detail" hidden aria-live="polite"></section>
 
-  <div class="scroll">
-    <table>
-      <thead><tr id="head"></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-
-  <div class="legend">
-    <span><b class="m ok">○</b> 空席あり</span>
-    <span><b class="m few">△</b> 残りわずか</span>
-    <span><b class="m ng">×</b> 満席・設定なし</span>
-    <span><span class="none">発売前</span> 乗車日の1カ月前10時から発売</span>
-  </div>
-  <p class="note">e5489の空席照会（ログインなし）の結果に出る記号だけを、2時間ごとに自動で読み取っています。空席は変動するので、予約は<a href="https://www.jr-odekake.net/railroad/westexginga/reservation_sanyo/" target="_blank" rel="noopener">公式の予約ページ</a>で確かめてください。</p>
-</main>
-
+<h2>このページについて</h2>
+<ul class="notes">
+<li>区間は京都〜下関の全区間で確かめています。途中駅からだと空いていることがあります。</li>
+<li>リクライニング（女性席を含む）は「空きが出ている日」には出していません。カレンダーで見られます。</li>
+<li>カレンダーで薄くなっている日は、銀河が走らない日です。</li>
+<li>空席は、e5489の空席照会に出る記号を朝6時台から夜22時台まで約2時間ごとに確かめたものです。確かめたあとに売れたり、キャンセルが出たりしていることがあります。</li>
+<li>発売は乗車日の1カ月前の10時からです。それより先の日は「発売前」と出ます。</li>
+<li>このサイトは個人が作っている非公式のもので、JR各社とは関係ありません。予約や購入は<a href="https://www.jr-odekake.net/goyoyaku/e5489/" rel="noopener">e5489</a>や駅の窓口でどうぞ。</li>
+</ul>
+<div class="ad" id="ad-bottom"></div>
+<footer><a href="../">トップ</a>　／　<a href="../sunrise/">サンライズ出雲・瀬戸</a>　／　<a href="../privacy.html">プライバシーポリシー・お問い合わせ</a></footer>
+</div>
+<script src="../assets/cal.js"></script>
 <script>
-const $ = (id) => document.getElementById(id);
-const WD = ["日","月","火","水","木","金","土"];
-let DATA = null;
-
-function wd(iso) { const p = iso.split("-").map(Number); return WD[new Date(p[0], p[1] - 1, p[2]).getDay()]; }
-function md(iso) { return iso.slice(5).replace("-", "/") + "（" + wd(iso) + "）"; }
-function find(date, dir, type) { return DATA.results.find(r => r.date === date && r.dir === dir && r.type === type) || null; }
-
-function cell(date, dir, type) {
-  const r = find(date, dir, type);
-  if (r) {
-    const cls = r.mark === "○" ? "ok" : r.mark === "△" ? "few" : "ng";
-    const hit = r.mark === "×" ? "" : ' class="hit"';
-    return `<td${hit}><span class="m ${cls}">${r.mark}</span><span class="t">${r.at}</span></td>`;
+let BY={};
+const C={
+  saleLimit:"",firstDate:"",lastDate:"",defaultRoute:"下り",defaultClass:"first",
+  bookUrl:"https://www.jr-odekake.net/goyoyaku/e5489/",
+  classes:[],routes:[],
+  get:(rid,d,c)=>{const r=BY[d+"|"+rid+"|"+c];return r?{mark:r.mark,at:r.at}:null;},
+  load(data){
+    BY={};data.results.forEach(r=>BY[r.date+"|"+r.dir+"|"+r.type]=r);
+    C.saleLimit=data.saleLimit;
+    const all=[].concat(...Object.values(data.dates)).sort();
+    C.firstDate=all[0];C.lastDate=all[all.length-1];
+    const short={first:"ファーストシート",recl:"リクライニング",recl_w:"リクライニング 女性席",kush:"クシェット",family:"ファミリーキャビン",prem1:"プレミア 1名",prem2:"プレミア 2名"};
+    C.classes=data.types.map(t=>({id:t.id,name:t.name,sub:t.car,short:short[t.id]||t.name,hideInFound:t.id==="recl"||t.id==="recl_w"}));
+    const lab={"下り":"下り 京都→下関","上り":"上り 下関→京都"};
+    C.routes=Object.keys(data.dates).map(dir=>({id:dir,label:lab[dir]||dir,dates:data.dates[dir],
+      runs:d=>data.dates[dir].includes(d),times:()=>data.times[dir]||""}));
   }
-  return `<td><span class="none">${date > DATA.saleLimit ? "発売前" : "未照会"}</span></td>`;
-}
-
-function render() {
-  const dirFilter = $("dir").value, onlyOpen = $("onlyOpen").checked;
-  $("head").innerHTML = `<th class="l">乗車日</th><th class="l">方向</th>` +
-    DATA.types.map(t => `<th>${t.name}<small>${t.car}</small></th>`).join("");
-  const list = [];
-  for (const dir of Object.keys(DATA.dates)) {
-    if (dirFilter && dir !== dirFilter) continue;
-    for (const date of DATA.dates[dir]) list.push({ date, dir });
-  }
-  list.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
-  let html = "";
-  for (const row of list) {
-    const open = DATA.types.some(t => { const r = find(row.date, row.dir, t.id); return r && r.mark !== "×"; });
-    if (onlyOpen && !open) continue;
-    html += `<tr><td class="l">${md(row.date)}</td><td class="l">${row.dir}<span class="t">${DATA.times[row.dir]}</span></td>` +
-      DATA.types.map(t => cell(row.date, row.dir, t.id)).join("") + `</tr>`;
-  }
-  $("rows").innerHTML = html || `<tr><td colspan="${DATA.types.length + 2}" class="none">該当する日はありません。</td></tr>`;
-
-  const names = Object.fromEntries(DATA.types.map(t => [t.id, t.name]));
-  const opens = DATA.results.filter(r => r.mark !== "×" && r.type !== "recl" && r.type !== "recl_w").sort((a, b) => a.date < b.date ? -1 : 1);
-  $("openBox").hidden = opens.length === 0;
-  $("openList").innerHTML = opens.map(r =>
-    `<li>${md(r.date)} ${r.dir}　${names[r.type] || r.type} <b class="${r.mark === "○" ? "ok" : "few"}">${r.mark}</b></li>`).join("");
-  $("summary").textContent = `最終照会: ${DATA.updated}（日本時間）　／　空きあり ${opens.length} マス`;
-}
-
-fetch("data.json", { cache: "no-store" })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; render(); })
-  .catch(() => { $("summary").textContent = "空席データを読み込めませんでした。ページを開き直してください。"; });
-
-$("dir").addEventListener("change", () => DATA && render());
-$("onlyOpen").addEventListener("change", () => DATA && render());
+};
+SEAT.start(C);
 </script>
-
-<div id="ad-bottom"></div>
-<footer style="padding:12px;font-size:12px;color:#666;border-top:1px solid #ddd;margin-top:16px"><a href="../privacy.html">プライバシーポリシー・お問い合わせ</a></footer>
-</body></html>
+</body>
+</html>

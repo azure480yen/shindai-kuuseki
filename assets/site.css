@@ -1,0 +1,72 @@
+/* 夜行列車 空席カレンダー 共通スタイル。列車ごとの色は各ページの :root で上書きする */
+:root{
+  --paper:#ffffff; --ink:#1c1f26; --sub:#5d6370; --rule:#e4e2dd; --soft:#f6f5f2;
+  --ok:#17804a; --ok-bg:#e4f4ea; --few:#a86a00; --few-bg:#fbf0d9; --ng:#b4473d; --off:#a7abb3;
+  --c1:#7a2232; --c2:#b8923a; --c3:#c8342c; --accent:#7a2232;
+  --f:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--f);font-feature-settings:"palt"}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px;border-radius:4px}
+.livery{height:14px;background:linear-gradient(var(--c1) 0 6px,var(--paper) 6px 8px,var(--c2) 8px 10px,var(--paper) 10px 11px,var(--c3) 11px 14px)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.crumb{font-size:.82rem;margin:14px 0 0;color:var(--sub)}
+.crumb a{color:var(--sub)}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.25;margin:18px 0 4px;font-weight:700;letter-spacing:.02em}
+.lede{margin:0;color:var(--sub);font-size:.95rem}
+.stamp{display:inline-block;margin-top:10px;font-size:.85rem;border:1px solid var(--rule);border-radius:999px;padding:2px 12px;font-variant-numeric:tabular-nums}
+h2{font-size:1.15rem;margin:34px 0 10px}
+.ad{margin:22px 0;min-height:0}
+/* 空きが出ている日 */
+.found{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.found li{border-bottom:1px solid var(--rule)}
+.found button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;width:100%;padding:10px 4px;font-variant-numeric:tabular-nums}
+.found button:hover .fd{text-decoration:underline}
+.found .fd{min-width:6.5em;font-weight:700}
+.found .ft{color:var(--sub);font-size:.9rem;flex:1}
+.found .fm{font-weight:700}
+.empty{color:var(--sub);font-size:.95rem;margin:0}
+/* 切り替え */
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pick button{font:inherit;font-size:.9rem;padding:5px 13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pick-label{font-size:.85rem;color:var(--sub);margin:16px 0 6px}
+/* カレンダー */
+.month{margin:22px 0 0}
+.month h3{font-size:1rem;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dow{font-size:.75rem;color:var(--sub);text-align:center;padding:2px 0}
+.dow.sun{color:var(--ng)} .dow.sat{color:#2f5fa8}
+.day{position:relative;aspect-ratio:1/1.05;border-radius:8px;background:var(--soft);border:0;font:inherit;color:var(--ink);padding:4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;cursor:pointer;font-variant-numeric:tabular-nums}
+.day .n{font-size:.78rem;line-height:1.2;color:var(--sub)}
+.day .m{font-size:clamp(1.15rem,4.6vw,1.6rem);font-weight:700;line-height:1.35}
+.day.ok{background:var(--ok-bg)} .day.ok .m{color:var(--ok)}
+.day.few{background:var(--few-bg)} .day.few .m{color:var(--few)}
+.day.ng .m{color:var(--ng)}
+.day.off{background:transparent;cursor:default}
+.day.off .n{color:var(--off)}
+.day .tag{font-size:.6rem;line-height:1.2;color:var(--sub)}
+.day.pre .m,.day.unk .m{font-size:.68rem;font-weight:400;color:var(--sub);line-height:2.6}
+.day[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px}
+.blank{aspect-ratio:1/1.05}
+/* 選んだ日 */
+.detail{margin:18px 0 0;border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.detail h3{margin:0;font-size:1.05rem}
+.detail .when{margin:2px 0 10px;color:var(--sub);font-size:.88rem;font-variant-numeric:tabular-nums}
+.detail table{width:100%;border-collapse:collapse;font-size:.93rem}
+.detail td{padding:7px 0;border-top:1px solid var(--rule);vertical-align:baseline}
+.detail td:last-child{text-align:right;white-space:nowrap}
+.detail small{color:var(--sub)}
+.mk{font-weight:700;font-size:1.1rem}
+.mk.ok{color:var(--ok)} .mk.few{color:var(--few)} .mk.ng{color:var(--ng)} .mk.na{color:var(--sub);font-size:.85rem;font-weight:400}
+.go{display:inline-block;margin-top:12px;font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.85rem;color:var(--sub);margin:16px 0 0}
+.legend b{font-size:1rem}
+.notes{font-size:.9rem;color:var(--sub);padding-left:1.2em}
+.notes li{margin:4px 0}
+footer{margin:40px 0 0;padding:16px 0 36px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--sub)}
+footer a{color:var(--sub)}
+.err{color:var(--ng)}
+@media (prefers-reduced-motion:no-preference){.detail{transition:opacity .15s}}
